@@ -1,0 +1,19 @@
+// Cloudflare Workers settings for sizemypdf.com (static site + one tiny Worker).
+// Pushing to main deploys automatically (Workers Builds runs `npx wrangler deploy`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sizemypdf",
+  "main": "site-worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Every page, the sitemap and Google's index use .html addresses. Without this the
+    // asset layer would 307-redirect /page.html to /page; site-worker.js serves them as-is.
+    "run_worker_first": ["/*.html"]
+  }
+}

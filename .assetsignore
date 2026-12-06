@@ -1,0 +1,15 @@
+# Files in the repo that are not part of the public website.
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+worker
+scripts
+build.js
+serve.js
+site-worker.js
+wrangler.jsonc
+README.md
+a11y-audit.js

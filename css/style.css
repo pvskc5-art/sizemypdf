@@ -477,3 +477,27 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 /* the "compressor is on the front page" call-out on landing pages */
 .cta{text-align:center;margin:28px 0}
 .cta p{margin:0 auto 16px}
+
+/* ==== Motion ============================================================
+   Emil Kowalski's rules: short, ease-out, transform and opacity only, and
+   nothing on the controls a visitor uses over and over beyond a quick press.
+   The ruler is the one thing that is allowed a little ceremony. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes pi-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes pi-ruler{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes pi-scan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  @keyframes pi-mark{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+  main>h1{animation:pi-in .5s var(--ease-out) both}
+  main>.lede{animation:pi-in .5s var(--ease-out) .05s both}
+  main>.privacy-badge{animation:pi-in .5s var(--ease-out) .1s both}
+  main>.tool{animation:pi-in .55s var(--ease-out) .14s both}
+  main>.tool::before{transform-origin:left center;animation:pi-ruler .9s var(--ease-out) .35s both}
+  .preset.on{animation:pi-mark .25s var(--ease-out)}
+  .drop.over::before{transform:translateY(-4px) scale(1.08)}
+  .bar.on::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);
+    animation:pi-scan 1.3s var(--ease-in-out,cubic-bezier(.77,0,.175,1)) infinite}
+  @supports (animation-timeline:view()){
+    main>h2{animation:pi-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}

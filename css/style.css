@@ -296,6 +296,17 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .twoup .drop{flex:1 1 260px;min-width:0}
 .drop.has{border-style:solid;border-color:var(--brand)}
 .diffbox{margin-top:14px;max-height:520px;overflow-y:auto}
+.findtypes{border:0;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.findtypes legend{font-size:13px;font-weight:600;color:var(--muted);padding:0;margin-bottom:6px}
+.findtypes label{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:400;color:var(--ink);margin:0;min-height:32px}
+.findtypes input{width:20px;height:20px;margin:0}
+.findsum{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.findout{max-height:560px;overflow-y:auto}
+.findout table{margin:0}
+.findout td{vertical-align:top}
+.findout td small{color:var(--muted)}
+.findout .ctx-m{display:none}
+@media (max-width:640px){.findout .ctx{display:none}.findout .ctx-m{display:block;margin-top:4px;line-height:1.45}}
 .dpage{margin-bottom:18px}
 .dpage h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink)}
 .dtext{font-size:14.5px;line-height:1.75;margin:0;word-break:break-word}

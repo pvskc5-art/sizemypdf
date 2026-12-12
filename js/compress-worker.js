@@ -131,7 +131,10 @@ function makeSource(bytes, onProgress) {
             ctx.fillRect(0, 0, c.width, c.height);
             return page.render({ canvasContext: ctx, viewport: vp }).promise
               .then(function () {
-                dims.push({ width: c.width, height: c.height });
+                // keep the page's real size in points (rotation included) so the
+                // compressed PDF prints at the same size as the original
+                var pt = page.getViewport({ scale: 1 });
+                dims.push({ width: c.width, height: c.height, ptW: pt.width, ptH: pt.height });
                 if (page.cleanup) { try { page.cleanup(); } catch (e) {} }
                 if (mode === 'cache') { canvases.push(c); onProgress(60 / n); return; }
                 return c.convertToBlob({ type: 'image/jpeg', quality: STORE_QUALITY })
@@ -172,7 +175,7 @@ function makeSource(bytes, onProgress) {
 
         // at base scale in cache mode the page is already the right size
         if (mode === 'cache' && k === 1) {
-          outDims.push({ width: w, height: h });
+          outDims.push({ width: w, height: h, ptW: d.ptW, ptH: d.ptH });
           return canvases[i].convertToBlob({ type: 'image/jpeg', quality: q })
             .then(function (b) { blobs.push(b); total += b.size; });
         }
@@ -186,7 +189,7 @@ function makeSource(bytes, onProgress) {
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(src.img, 0, 0, w, h);
           if (src.close && src.img.close) src.img.close();
-          outDims.push({ width: w, height: h });
+          outDims.push({ width: w, height: h, ptW: d.ptW, ptH: d.ptH });
           return c.convertToBlob({ type: 'image/jpeg', quality: q })
             .then(function (b) {
               blobs.push(b); total += b.size;
@@ -226,9 +229,12 @@ function assembleFrom(dims, blobs) {
         return blob.arrayBuffer()
           .then(function (ab) { return out.embedJpg(ab); })
           .then(function (img) {
+            // The page keeps the original size in points; the image is scaled
+            // into it. Using the pixel size as points made pages print larger.
             var d = dims[i];
-            var p = out.addPage([d.width, d.height]);
-            p.drawImage(img, { x: 0, y: 0, width: d.width, height: d.height });
+            var pw = d.ptW || d.width, ph = d.ptH || d.height;
+            var p = out.addPage([pw, ph]);
+            p.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
           });
       });
     });

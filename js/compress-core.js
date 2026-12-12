@@ -60,6 +60,10 @@ window.PDFCompress = (function () {
                 var ctx = c.getContext('2d');
                 ctx.fillStyle = '#fff';
                 ctx.fillRect(0, 0, c.width, c.height);
+                // the page's real size in points (rotation included), used when
+                // the compressed PDF is assembled so it prints at the same size
+                var pt = page.getViewport({ scale: 1 });
+                c._ptW = pt.width; c._ptH = pt.height;
                 return page.render({ canvasContext: ctx, viewport: vp }).promise
                   .then(function () { out.push(c); onProgress(60 / n); });
               });
@@ -85,6 +89,7 @@ window.PDFCompress = (function () {
           ctx.fillStyle = '#fff';
           ctx.fillRect(0, 0, c.width, c.height);
           ctx.drawImage(src, 0, 0, c.width, c.height);
+          c._ptW = src._ptW; c._ptH = src._ptH;
           return c;
         });
         return derived[scale];
@@ -138,9 +143,12 @@ window.PDFCompress = (function () {
           return blob.arrayBuffer()
             .then(function (ab) { return out.embedJpg(ab); })
             .then(function (img) {
+              // Keep the original page size in points and scale the image into
+              // it. Using the pixel size as points made pages print larger.
               var c = canvases[i];
-              var p = out.addPage([c.width, c.height]);
-              p.drawImage(img, { x: 0, y: 0, width: c.width, height: c.height });
+              var pw = c._ptW || c.width, ph = c._ptH || c.height;
+              var p = out.addPage([pw, ph]);
+              p.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
             });
         });
       });
@@ -262,7 +270,7 @@ window.PDFCompress = (function () {
     if (workerDead) return null;
     if (worker) return worker;
     try {
-      worker = new Worker('js/compress-worker.js?v=4327b9d7');
+      worker = new Worker('js/compress-worker.js?v=08c66c3a');
       worker.onmessage = function (e) {
         var d = e.data || {};
         var job = jobs[d.id];

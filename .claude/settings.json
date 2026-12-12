@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark"
+      }
+    },
+    "vectorlab": {
+      "source": {
+        "source": "github",
+        "repo": "VectorLabAU/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "hallmark@hallmark": true,
+    "vectorlab-ux-skills@vectorlab": true
+  }
+}

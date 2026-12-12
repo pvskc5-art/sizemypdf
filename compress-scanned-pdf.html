@@ -21,8 +21,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#2f6df6">
-<link rel="stylesheet" href="css/style.css?v=965b5aca">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=d6ea011c">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619759216593458" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -93,7 +95,9 @@
 <header class="site">
   <div class="wrap">
     <a class="logo" href="index.html">Size<span>My</span>PDF</a>
+    <span class="hdr-tag">Free &middot; <b>runs in your browser</b></span>
     <nav class="main">
+      <a href="index.html">Compress</a>
       <a href="tools.html">All&nbsp;tools</a>
       <a href="merge-pdf.html">Merge</a>
       <a href="split-pdf.html">Split</a>
@@ -116,7 +120,7 @@
 <h1>Compress a scanned PDF</h1>
 <p class="lede">Scans are where the real savings live &mdash; a 40 MB scanned document can often reach 300 KB and stay perfectly readable. Here is how far you can push it before quality genuinely suffers.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
   <div class="tool">
     <div class="sizepick" id="targetField">
       <span class="sizelabel">1. What size do you need?</span>
@@ -238,6 +242,7 @@
 <script src="js/metrics.js?v=64508c84"></script>
 <script src="js/compress-core.js?v=db0b42bf"></script>
 <script src="js/app.js?v=ce38b00a"></script>
+<script src="js/motion.js?v=ea01040b"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>

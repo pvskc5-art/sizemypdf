@@ -21,8 +21,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#2f6df6">
-<link rel="stylesheet" href="css/style.css?v=965b5aca">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=d6ea011c">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619759216593458" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -109,7 +111,9 @@
 <header class="site">
   <div class="wrap">
     <a class="logo" href="index.html">Size<span>My</span>PDF</a>
+    <span class="hdr-tag">Free &middot; <b>runs in your browser</b></span>
     <nav class="main">
+      <a href="index.html">Compress</a>
       <a href="tools.html">All&nbsp;tools</a>
       <a href="merge-pdf.html">Merge</a>
       <a href="split-pdf.html">Split</a>
@@ -132,7 +136,7 @@
 <h1>Compare two PDFs</h1>
 <p class="lede">Put two versions side by side and find out what actually changed &mdash; which words were added, which were removed, and on which page. Neither file is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Neither file leaves this device</div>
+<div class="privacy-badge">Neither file leaves this device</div>
 
 <div class="tool">
   <div class="twoup">
@@ -214,6 +218,7 @@
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="js/thumbs.js?v=35352335"></script>
 <script src="js/compare.js?v=36e5f2fe"></script>
+<script src="js/motion.js?v=ea01040b"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>

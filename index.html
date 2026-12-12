@@ -21,8 +21,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#2f6df6">
-<link rel="stylesheet" href="css/style.css?v=965b5aca">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=d6ea011c">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619759216593458" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -88,7 +90,9 @@
 <header class="site">
   <div class="wrap">
     <a class="logo" href="index.html">Size<span>My</span>PDF</a>
+    <span class="hdr-tag">Free &middot; <b>runs in your browser</b></span>
     <nav class="main">
+      <a href="index.html" aria-current="page">Compress</a>
       <a href="tools.html">All&nbsp;tools</a>
       <a href="merge-pdf.html">Merge</a>
       <a href="split-pdf.html">Split</a>
@@ -101,10 +105,48 @@
 
 <main class="wrap" id="main">
 
-  <h1>Compress a PDF to an exact file size</h1>
-  <p class="lede">Type the number of kilobytes you are allowed. Get a PDF that fits under it. No upload, no signup, no watermark.</p>
-
-  <div class="privacy-badge">🔒 Your file never leaves this device</div>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Compress a PDF to an exact file size</h1>
+      <p class="lede">Type the number of kilobytes you are allowed. Get a PDF that fits under it. No upload, no signup, no watermark.</p>
+      <ul class="trust" aria-label="What you get">
+        <li><b>0 bytes</b> uploaded</li>
+        <li>No sign-up</li>
+        <li>No watermark</li>
+        <li><b>19</b> free tools</li>
+      </ul>
+      <div class="privacy-badge">Your file never leaves this device</div>
+    </div>
+    <figure class="hero-art" id="heroArt">
+      <svg viewBox="0 0 300 300" role="img" aria-labelledby="heroArtT">
+        <title id="heroArtT">A PDF page shrinks until it fits under a dashed 200 KB target line</title>
+        <rect class="stage" x="1" y="1" width="298" height="298" rx="24"/>
+        <path class="grid-l" d="M24 78h252M24 138h252M24 198h252"/>
+        <path class="base" d="M24 268h252"/>
+        <g class="drop-in">
+          <g class="squeeze">
+            <path class="page" d="M104 52h64l36 36v172a8 8 0 0 1-8 8H104a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8z"/>
+            <path class="fold" d="M168 52v28a8 8 0 0 0 8 8h28z"/>
+            <path class="txt" d="M116 104h56M116 122h72M116 140h44"/>
+            <rect class="img" x="116" y="160" width="72" height="50" rx="5"/>
+            <path class="txt" d="M116 230h68M116 248h40"/>
+          </g>
+        </g>
+        <path class="tline" d="M24 150h252"/>
+        <text class="tlabel" x="276" y="142" text-anchor="end">200 KB limit</text>
+        <text class="size was" x="24" y="40">2.17 MB</text>
+        <g class="now">
+          <text class="size" x="24" y="40">191 KB</text>
+          <path class="tick" d="M86 32l6 6 11-12"/>
+        </g>
+        <g class="pill">
+          <rect x="196" y="186" width="80" height="38" rx="19"/>
+          <text x="236" y="211" text-anchor="middle">&minus;91%</text>
+        </g>
+      </svg>
+      <button type="button" class="pause" id="heroPause" aria-label="Pause the animation" aria-pressed="false"></button>
+    </figure>
+  </div>
 
   <noscript>
     <p class="noscript"><strong>These tools need JavaScript turned on.</strong>
@@ -278,6 +320,7 @@
 <script src="js/metrics.js?v=64508c84"></script>
 <script src="js/compress-core.js?v=db0b42bf"></script>
 <script src="js/app.js?v=ce38b00a"></script>
+<script src="js/motion.js?v=ea01040b"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>

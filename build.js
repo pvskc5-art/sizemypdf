@@ -1910,7 +1910,7 @@ pages.push({
   h1: 'All tools',
   body: `
 <h1>All tools</h1>
-<p class="lede">Nineteen tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
+<p class="lede">Twenty tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
 
 <div class="privacy-badge">&#128274; Every tool here runs on your device</div>
 
@@ -1934,6 +1934,7 @@ pages.push({
   <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Remove the pages you do not want and keep the rest.</small></a>
   <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Stamp numbers in the position and format you choose.</small></a>
   <a href="watermark-pdf.html"><strong>Add a watermark</strong><small>Label pages DRAFT or CONFIDENTIAL across the page.</small></a>
+  <a href="edit-pdf-metadata.html"><strong>Edit PDF metadata</strong><small>See, change or remove the title, author and keywords stored in the file.</small></a>
 </div>
 
 <h2>Which tools change your file, and which do not</h2>
@@ -1953,6 +1954,7 @@ pages.push({
     <tr><td>Fill a form</td><td>Yes</td><td>Field values are written in; flattening is optional and permanent</td></tr>
     <tr><td>Add page numbers</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
     <tr><td>Add watermark</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
+    <tr><td>Edit metadata</td><td>Yes</td><td>Document information changes; the pages are untouched</td></tr>
     <tr><td>Compress &mdash; Target size</td><td><strong>No</strong></td><td>Pages become images; the text layer is lost</td></tr>
     <tr><td>PDF to images</td><td><strong>No</strong></td><td>Pages become pixels; not reversible</td></tr>
     <tr><td>Images to PDF</td><td><strong>No</strong></td><td>Images are re-encoded as JPEG</td></tr>
@@ -2530,6 +2532,89 @@ ${faqBlock(markFaq)}
 <div class="grid">
   <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Number a bundle after watermarking it.</small></a>
   <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Remove what the recipient should not see.</small></a>
+  <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
+</div>
+`
+});
+
+const metaFaq = [
+  ['What is PDF metadata?',
+   'Details stored inside the file rather than on its pages: a title, an author, a subject, keywords, the program that created it and the dates it was created and last changed. Readers show it in the document properties, and search engines and document systems use the title.'],
+  ['Why would I remove it?',
+   'The author field often holds the name of whoever owns the computer the file was made on, and the creator field names the software. If you are sending a document outside your organisation, or applying anonymously, you may not want either to travel with it.'],
+  ['Does this remove everything hidden in the file?',
+   'No. It removes the document information and the XMP copy of it. Comments, form fields, attachments, hidden layers and the text on the pages are untouched. If the pages themselves contain something sensitive, this tool does not change them.'],
+  ['Why does my reader still show the old title?',
+   'Some readers cache what they showed last time. Open the downloaded copy, not the original, and close and reopen the reader if it still shows the old value.'],
+  ['Is my document uploaded?',
+   'No. The information is read and written in your browser.']
+];
+
+pages.push({
+  slug: 'edit-pdf-metadata.html',
+  title: `Edit or Remove PDF Metadata — Title, Author, Keywords — Free, No Upload | ${NAME}`,
+  desc: 'See and change the title, author, subject and keywords stored in a PDF, or remove them all. Runs in your browser, nothing is uploaded. Free, no signup.',
+  h1: 'Edit or remove PDF metadata',
+  faq: metaFaq,
+  scripts: [PDFLIB_CDN, 'js/pageops.js', 'js/metadata.js'],
+  body: `
+<h1>Edit or remove PDF metadata</h1>
+<p class="lede">See the title, author and other details stored inside a PDF, change them, or strip them out before you send it. Nothing is uploaded.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; the details are read in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <div class="row">
+      <div class="field"><label for="mTitle">Title</label><input type="text" id="mTitle" maxlength="500"></div>
+      <div class="field"><label for="mAuthor">Author</label><input type="text" id="mAuthor" maxlength="500"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="mSubject">Subject</label><input type="text" id="mSubject" maxlength="500"></div>
+      <div class="field"><label for="mKeywords">Keywords</label><input type="text" id="mKeywords" maxlength="500"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="mCreator">Created with</label><input type="text" id="mCreator" maxlength="500"></div>
+      <div class="field"><label for="mProducer">PDF producer</label><input type="text" id="mProducer" maxlength="500"></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin:-4px 0 10px">Created: <span id="created"></span> &middot; Last modified: <span id="modified"></span></p>
+    <p class="note" id="xmpNote" hidden>This file also keeps a second copy of these details in XMP format. It will be removed when you save, so readers show your changes.</p>
+    <p style="font-size:14px;color:var(--muted);margin:0 0 14px">
+      <label style="display:inline;font-weight:400">
+        <input type="checkbox" id="wipe" style="width:auto;margin-right:6px">
+        Remove all of it, dates included
+      </label>
+    </p>
+    <div class="row"><div><button class="btn" id="go">Save changes</button></div></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result">
+      <div class="big" id="rBig"></div>
+      <div class="meta" id="rMeta"></div>
+      <button class="btn" id="dl">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<h2>What travels with a PDF</h2>
+<p>Most people never look at a PDF's document properties, but the file carries them everywhere it goes. A word processor usually fills in the <strong>author</strong> from the name on the computer and the <strong>creator</strong> from the program, and some add the document's working title. That is how a CV can arrive with someone else's name in its properties, or a report can still be titled &ldquo;Draft 3&rdquo;.</p>
+<p>A good <strong>title</strong> is worth setting on anything you publish: readers show it in the tab or window instead of the file name, and search engines often use it as the result's heading.</p>
+
+<div class="note"><strong>This edits the document information only.</strong> The text, images, comments and form fields on the pages are not changed. To hide something on a page, that page itself has to change.</div>
+
+<h2>Common questions</h2>
+${faqBlock(metaFaq)}
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="index.html"><strong>Compress PDF</strong><small>Lossless mode also blanks the title and author as it repacks the file.</small></a>
+  <a href="watermark-pdf.html"><strong>Add a watermark</strong><small>Label a document DRAFT or CONFIDENTIAL.</small></a>
   <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
 </div>
 `

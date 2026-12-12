@@ -13,3 +13,5 @@ site-worker.js
 wrangler.jsonc
 README.md
 a11y-audit.js
+.claude
+CLAUDE.md

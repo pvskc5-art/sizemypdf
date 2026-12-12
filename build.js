@@ -1345,7 +1345,7 @@ pages.push({
         <span class="sizelabel">2. Click where it goes</span>
         <div class="signstage">
           <canvas id="pageCanvas" aria-label="Page preview: click to place the signature"></canvas>
-          <div class="ghost" id="ghost" aria-hidden="true"></div>
+          <div class="sigghost" id="ghost" aria-hidden="true"></div>
         </div>
       </div>
     </div>

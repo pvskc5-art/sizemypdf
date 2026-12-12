@@ -262,7 +262,7 @@ footer.site a{color:var(--muted);display:inline-flex;align-items:center;min-heig
 .signstage{position:relative;border:1px solid var(--line);border-radius:6px;
   overflow:hidden;background:#f4f5f7;line-height:0;display:inline-block;max-width:100%}
 .signstage canvas{display:block;max-width:100%;height:auto;cursor:crosshair}
-.ghost{position:absolute;display:none;background-size:100% 100%;
+.sigghost{position:absolute;display:none;background-size:100% 100%;
   background-repeat:no-repeat;outline:1px dashed var(--brand);pointer-events:none}
 .signleft input[type=range]{width:100%}
 

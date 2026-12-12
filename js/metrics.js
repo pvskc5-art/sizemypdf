@@ -11,10 +11,11 @@
    exact size. A bucket like "100-200 KB target, missed, 2-5 s" cannot identify
    a document or a person.
 
-   ENDPOINT is empty, so today nothing leaves the device: counters accumulate
-   in localStorage only. Setting it to a first-party collector turns on
-   transmission - batched, after a job has finished, never during one, so the
-   network tab during compression stays as empty as the privacy claim says.
+   ENDPOINT points at the first-party collector (/api/n, the Worker in
+   worker/). Counters accumulate in localStorage and are sent batched, after a
+   job has finished, never during one, so the network tab during compression
+   stays as empty as the privacy claim says. Setting ENDPOINT to '' keeps
+   everything on the device.
 
    Respects Do Not Track, and localStorage 'smp.metrics.off' = '1' opts out. */
 window.Metrics = (function () {

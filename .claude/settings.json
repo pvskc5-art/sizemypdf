@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "vectorlab": {
+      "source": {
+        "source": "github",
+        "repo": "VectorLabAU/skills"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "vectorlab-ux-skills@vectorlab": true,
+    "emil@emilkowalski": true
+  }
+}

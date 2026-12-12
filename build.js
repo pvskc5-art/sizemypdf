@@ -78,7 +78,9 @@ ${p.noindex
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#2f6df6">
+<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${ver('css/style.css')}">
 ${ADSENSE}
 ${p.faq ? faqSchema(p.faq) : ''}${p.breadcrumb === false ? '' : crumbSchema(p)}
@@ -218,8 +220,8 @@ const toolBlock = (kb) => !kb ? TOOL_HTML :
 /* Pages that are about one size pass it through, so the number somebody
    searched for survives the click instead of having to be typed again. */
 const toolCta = (kb) => `
-<div class="card" style="text-align:center;margin:26px 0">
-  <p style="margin-bottom:14px"><strong>The compressor is on the front page.</strong> Set your target and go &mdash; nothing is uploaded.</p>
+<div class="card cta">
+  <p><strong>The compressor is on the front page.</strong> Set your target and go &mdash; nothing is uploaded.</p>
   <a class="btn" href="index.html${kb ? '?to=' + kb : ''}">Open the compressor</a>
 </div>`;
 const TOOL_CTA = toolCta();
@@ -303,7 +305,7 @@ for (const t of targets) {
 <h1>Compress a PDF to ${t.kb} KB</h1>
 <p class="lede">For ${t.who}. The compressor searches quality settings until your file fits under ${t.kb} KB &mdash; and it runs on your own device, so nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 ${toolBlock(t.kb)}
 
 <h2>What ${t.kb} KB actually means in practice</h2>
@@ -368,7 +370,7 @@ pages.push({
 <h1>Compress a PDF for email</h1>
 <p class="lede">Attachment limits are lower than they look, because email inflates every file it carries. Here is what the real ceilings are and how to get under them.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 ${toolBlock()}
 
 <h2>The limits that actually apply</h2>
@@ -435,7 +437,7 @@ pages.push({
 <h1>Compress a scanned PDF</h1>
 <p class="lede">Scans are where the real savings live &mdash; a 40 MB scanned document can often reach 300 KB and stay perfectly readable. Here is how far you can push it before quality genuinely suffers.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 ${toolBlock()}
 
 <h2>Why scans are so much bigger than documents</h2>
@@ -503,7 +505,7 @@ pages.push({
 <h1>Merge PDF files</h1>
 <p class="lede">Combine any number of PDFs into a single document, in whatever order you want. Nothing is uploaded and nothing is added to the output.</p>
 
-<div class="privacy-badge">&#128274; Your files never leave this device</div>
+<div class="privacy-badge">Your files never leave this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -581,7 +583,7 @@ pages.push({
 <h1>Split a PDF</h1>
 <p class="lede">Pull out the pages you need, or break one document into several files. Quality is untouched, and nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -678,7 +680,7 @@ pages.push({
 <h1>Images to PDF</h1>
 <p class="lede">Turn photos or scans into one PDF, in the order you choose. Nothing is uploaded &mdash; which matters, because the images people convert are usually documents.</p>
 
-<div class="privacy-badge">&#128274; Your images never leave this device</div>
+<div class="privacy-badge">Your images never leave this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -767,7 +769,7 @@ pages.push({
 <h1>PDF to images</h1>
 <p class="lede">Turn each page into a JPG or PNG at the resolution you pick. Rendered in your browser &mdash; the document is never uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -860,7 +862,7 @@ pages.push({
 <h1>Rotate a PDF</h1>
 <p class="lede">Turn every page, or just the sideways ones. Completely lossless &mdash; and nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -947,7 +949,7 @@ pages.push({
 <h1>Compress an image to an exact size</h1>
 <p class="lede">Give it a photo and a number in KB. It finds the highest quality that fits underneath your limit &mdash; and keeps the full dimensions unless it genuinely cannot. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your image never leaves this device</div>
+<div class="privacy-badge">Your image never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1093,7 +1095,7 @@ pages.push({
 <h1>Organise PDF pages</h1>
 <p class="lede">See every page at once, then move it, turn it or drop it. One pass, one save, and nothing is re-encoded. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1193,7 +1195,7 @@ pages.push({
 <h1>Crop a PDF</h1>
 <p class="lede">Trim the margins and see exactly what you are keeping before you commit. Or let it find where the content stops on its own &mdash; the usual answer for a scan. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1311,7 +1313,7 @@ pages.push({
 <h1>Sign a PDF</h1>
 <p class="lede">Draw your signature with a finger or a mouse, or type your name, then click the page where it should go. Your signature never leaves this device.</p>
 
-<div class="privacy-badge">&#128274; Your file and your signature never leave this device</div>
+<div class="privacy-badge">Your file and your signature never leave this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1435,7 +1437,7 @@ pages.push({
 <h1>Make a scanned PDF searchable</h1>
 <p class="lede">A scan is a photograph of text: you cannot search it, select it or copy from it. OCR reads the words and puts them back into the file. This runs on your device &mdash; the document is not uploaded, which for OCR is unusual.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1532,7 +1534,7 @@ pages.push({
 <h1>Fill in a PDF form</h1>
 <p class="lede">Type your answers, then get a PDF that actually contains them. Optionally flatten so nothing can alter them afterwards. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your form never leaves this device</div>
+<div class="privacy-badge">Your form never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1629,7 +1631,7 @@ pages.push({
 <h1>Scan to PDF</h1>
 <p class="lede">Photograph the pages, check them, put them in order, get one PDF. No app to install, no pairing with a computer, and nothing leaves your phone.</p>
 
-<div class="privacy-badge">&#128274; The photographs never leave this device</div>
+<div class="privacy-badge">The photographs never leave this device</div>
 
 <div class="tool">
   <div class="row">
@@ -1745,7 +1747,7 @@ pages.push({
 <h1>Compare two PDFs</h1>
 <p class="lede">Put two versions side by side and find out what actually changed &mdash; which words were added, which were removed, and on which page. Neither file is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Neither file leaves this device</div>
+<div class="privacy-badge">Neither file leaves this device</div>
 
 <div class="tool">
   <div class="twoup">
@@ -1836,7 +1838,7 @@ pages.push({
 <h1>Extract images from a PDF</h1>
 <p class="lede">Get the pictures that are actually inside the file, at the resolution they were stored &mdash; which is usually larger than the size they appear on the page. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -1912,7 +1914,7 @@ pages.push({
 <h1>All tools</h1>
 <p class="lede">Nineteen tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
 
-<div class="privacy-badge">&#128274; Every tool here runs on your device</div>
+<div class="privacy-badge">Every tool here runs on your device</div>
 
 <div class="grid">
   <a href="index.html"><strong>Compress PDF</strong><small>Hit an exact size in KB &mdash; 100, 200, 500 or any number a form demands.</small></a>
@@ -2016,7 +2018,7 @@ pages.push({
 <h1>Compress multiple PDFs at once</h1>
 <p class="lede">Drop a folder full of documents, set one size limit, get them all back. Nothing is uploaded &mdash; which is the entire reason this is usable for CVs, invoices and ID documents.</p>
 
-<div class="privacy-badge">&#128274; None of your files leave this device</div>
+<div class="privacy-badge">None of your files leave this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -2101,7 +2103,7 @@ pages.push({
 <h1>Compress a PDF to 1 MB</h1>
 <p class="lede">A comfortable limit &mdash; and often reachable without touching image quality at all.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 ${toolBlock(1000)}
 
 <h2>Try Lossless first at this size</h2>
@@ -2148,7 +2150,7 @@ pages.push({
 <h1>Compress a PDF for a visa application</h1>
 <p class="lede">Get under the portal's limit without making your documents unreadable &mdash; and without handing your passport scan to a stranger's server.</p>
 
-<div class="privacy-badge">&#128274; Your documents never leave this device</div>
+<div class="privacy-badge">Your documents never leave this device</div>
 ${toolBlock()}
 
 <h2>Why this one deserves care</h2>
@@ -2214,7 +2216,7 @@ pages.push({
 <h1>Compress a PDF on your phone</h1>
 <p class="lede">No app to install, no account, no upload. It runs in the browser you already have open.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves your phone</div>
+<div class="privacy-badge">Your file never leaves your phone</div>
 ${toolBlock()}
 
 <h2>Why no app</h2>
@@ -2283,7 +2285,7 @@ pages.push({
 <h1>Delete pages from a PDF</h1>
 <p class="lede">Name the pages you want gone. Everything else comes back untouched &mdash; and nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool del-tool">
   <label class="drop" id="drop" for="file">
@@ -2365,7 +2367,7 @@ pages.push({
 <h1>Add page numbers to a PDF</h1>
 <p class="lede">Stamp numbers where you want them, starting where you want. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -2464,7 +2466,7 @@ pages.push({
 <h1>Add a watermark to a PDF</h1>
 <p class="lede">Stamp DRAFT, CONFIDENTIAL or anything else across every page. Nothing is uploaded.</p>
 
-<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+<div class="privacy-badge">Your file never leaves this device</div>
 
 <div class="tool">
   <label class="drop" id="drop" for="file">
@@ -2821,6 +2823,8 @@ for (const p of pages) {
   const precache = [
     './', './tools.html', './offline.html',
     './' + ver('css/style.css'),
+    './fonts/archivo.woff2',
+    './fonts/jetbrains-mono-500.woff2',
     './' + ver('js/pdfjs-raf.js'),
     './' + ver('js/metrics.js'),
     './' + ver('js/compress-core.js'),

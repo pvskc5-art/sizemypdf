@@ -1910,7 +1910,7 @@ pages.push({
   h1: 'All tools',
   body: `
 <h1>All tools</h1>
-<p class="lede">Nineteen tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
+<p class="lede">Twenty-one tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
 
 <div class="privacy-badge">&#128274; Every tool here runs on your device</div>
 
@@ -1934,6 +1934,8 @@ pages.push({
   <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Remove the pages you do not want and keep the rest.</small></a>
   <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Stamp numbers in the position and format you choose.</small></a>
   <a href="watermark-pdf.html"><strong>Add a watermark</strong><small>Label pages DRAFT or CONFIDENTIAL across the page.</small></a>
+  <a href="add-header-footer-to-pdf.html"><strong>Add a header or footer</strong><small>A title, reference or page count along the top or bottom.</small></a>
+  <a href="add-blank-pages-to-pdf.html"><strong>Add blank or duplicate pages</strong><small>Insert blank pages for printing, or repeat a page in place.</small></a>
 </div>
 
 <h2>Which tools change your file, and which do not</h2>
@@ -1953,6 +1955,8 @@ pages.push({
     <tr><td>Fill a form</td><td>Yes</td><td>Field values are written in; flattening is optional and permanent</td></tr>
     <tr><td>Add page numbers</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
     <tr><td>Add watermark</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
+    <tr><td>Add header or footer</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
+    <tr><td>Add blank or duplicate pages</td><td>Yes</td><td>Pages are inserted; existing pages are not redrawn</td></tr>
     <tr><td>Compress &mdash; Target size</td><td><strong>No</strong></td><td>Pages become images; the text layer is lost</td></tr>
     <tr><td>PDF to images</td><td><strong>No</strong></td><td>Pages become pixels; not reversible</td></tr>
     <tr><td>Images to PDF</td><td><strong>No</strong></td><td>Images are re-encoded as JPEG</td></tr>
@@ -2531,6 +2535,211 @@ ${faqBlock(markFaq)}
   <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Number a bundle after watermarking it.</small></a>
   <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Remove what the recipient should not see.</small></a>
   <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
+</div>
+`
+});
+
+const headFootFaq = [
+  ['Can I put the page number in the header or footer?',
+   'Yes. Type {page} where the number should go and {total} for the page count, for example "Page {page} of {total}". They are filled in separately for each page.'],
+  ['Will it cover the text that is already on the page?',
+   'It can, if the page has content right at the edge. The line sits about 10 mm from the top or bottom edge, which is clear of the margins most documents use. Check the result, and use a smaller size if it touches anything.'],
+  ['Which languages does it support?',
+   'Latin script only: English and the European languages that use accents. The built-in PDF fonts do not include Devanagari, Arabic, Chinese and other scripts, so the tool tells you if your text has a character it cannot draw rather than producing a broken file.'],
+  ['Does it change the existing pages?',
+   'No. The header and footer are drawn on top. Text in the document stays selectable and searchable, and nothing is re-compressed.'],
+  ['Is my document uploaded?',
+   'No. The text is added in your browser and the file never leaves your device.']
+];
+
+pages.push({
+  slug: 'add-header-footer-to-pdf.html',
+  title: `Add a Header or Footer to a PDF — Free, No Upload | ${NAME}`,
+  desc: 'Add a header, a footer or both to the pages of a PDF, with page numbers if you want them. Runs in your browser, nothing is uploaded. Free, no signup.',
+  h1: 'Add a header or footer to a PDF',
+  faq: headFootFaq,
+  scripts: [PDFLIB_CDN, 'js/pageops.js', 'js/headerfooter.js'],
+  body: `
+<h1>Add a header or footer to a PDF</h1>
+<p class="lede">Put a title, a reference number or a page count along the top or bottom of every page. Nothing is uploaded.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; the text is added in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <div class="row">
+      <div class="field">
+        <label for="htext">Header</label>
+        <input type="text" id="htext" maxlength="200" placeholder="e.g. Application ref. 2026/0412">
+      </div>
+      <div class="field">
+        <label for="ftext">Footer</label>
+        <input type="text" id="ftext" maxlength="200" placeholder="e.g. Page {page} of {total}">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="align">Alignment</label>
+        <select id="align">
+          <option value="left">Left</option>
+          <option value="centre" selected>Centre</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="size">Size</label>
+        <select id="size">
+          <option value="8">Small</option>
+          <option value="10" selected>Normal</option>
+          <option value="13">Large</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pages">Pages</label>
+        <input type="text" id="pages" placeholder="all, or 2-5">
+      </div>
+      <div><button class="btn" id="go">Add to pages</button></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin:-4px 0 14px">
+      <label style="display:inline;font-weight:400">
+        <input type="checkbox" id="skipfirst" style="width:auto;margin-right:6px">
+        Skip the first page (title page)
+      </label>
+    </p>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result">
+      <div class="big" id="rBig"></div>
+      <div class="meta" id="rMeta"></div>
+      <button class="btn" id="dl">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<h2>What people put there</h2>
+<p>A <strong>header</strong> usually carries what the document is: a title, a case or application number, a client name, or a marking such as &ldquo;Confidential&rdquo;. A <strong>footer</strong> usually carries where you are in it: &ldquo;Page {page} of {total}&rdquo;, a date, or a version. Both are optional; fill in one, the other or both.</p>
+<p>Type <strong>{page}</strong> and <strong>{total}</strong> anywhere in either line and they become the page number and the page count. They always count from the first page of the file, including any page you skip.</p>
+
+<div class="note"><strong>Check the edges.</strong> The line sits about 10 mm from the edge of each page. Most documents leave that space empty, but a scan or a full-bleed design may not, and the text is drawn on top of whatever is there.</div>
+
+<h2>Common questions</h2>
+${faqBlock(headFootFaq)}
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Numbers only, in a corner or centred.</small></a>
+  <a href="add-blank-pages-to-pdf.html"><strong>Add blank or duplicate pages</strong><small>Insert a blank page, or repeat a page in place.</small></a>
+  <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
+</div>
+`
+});
+
+const insertFaq = [
+  ['What size is the blank page?',
+   'The same size as the page it is placed next to, as it appears on screen. An A4 document gets A4 blanks, and a blank next to a landscape page is landscape.'],
+  ['Why would I add blank pages?',
+   'Mostly for printing. Double-sided printing needs a blank after a one-page section so the next section starts on a right-hand page, and a blank after every page lets you print single-sided material on a duplex printer and leave the backs empty. Some forms also ask for a separator page.'],
+  ['Does duplicating a page make the file twice as big?',
+   'Roughly by the size of that page, because the copy is a full copy. A text page adds a few kilobytes; a scanned page adds as much as the scan itself.'],
+  ['Are the existing pages changed?',
+   'No. Pages are inserted around them; nothing is redrawn or re-compressed, and text stays selectable.'],
+  ['Is my document uploaded?',
+   'No. The pages are added in your browser.']
+];
+
+pages.push({
+  slug: 'add-blank-pages-to-pdf.html',
+  title: `Add Blank Pages or Duplicate Pages in a PDF — Free, No Upload | ${NAME}`,
+  desc: 'Insert blank pages anywhere in a PDF, or duplicate pages in place. Lossless and runs in your browser, nothing is uploaded. Free, no signup.',
+  h1: 'Add blank or duplicate pages to a PDF',
+  faq: insertFaq,
+  scripts: [PDFLIB_CDN, 'js/pageops.js', 'js/insertpages.js'],
+  body: `
+<h1>Add blank or duplicate pages to a PDF</h1>
+<p class="lede">Insert a blank page where you need one, or repeat a page straight after itself. Nothing is uploaded, and the existing pages are left exactly as they are.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; pages are added in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <div class="row">
+      <div class="field">
+        <label for="action">What to add</label>
+        <select id="action">
+          <option value="blank">Blank pages</option>
+          <option value="duplicate">Copies of pages</option>
+        </select>
+      </div>
+    </div>
+    <div id="blankOpts">
+      <div class="row">
+        <div class="field">
+          <label for="where">Where</label>
+          <select id="where">
+            <option value="list">Next to the pages I name</option>
+            <option value="every">Next to every page</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="side">Before or after</label>
+          <select id="side">
+            <option value="after">After</option>
+            <option value="before">Before</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="blankAt">Pages</label>
+          <input type="text" id="blankAt" placeholder="e.g. 1, 4">
+        </div>
+      </div>
+    </div>
+    <div id="dupOpts" hidden>
+      <div class="row">
+        <div class="field">
+          <label for="dupAt">Pages to copy</label>
+          <input type="text" id="dupAt" placeholder="e.g. 3 or 1-2">
+        </div>
+        <div class="field">
+          <label for="copies">Copies of each</label>
+          <input type="number" id="copies" value="1" min="1" max="20">
+        </div>
+      </div>
+    </div>
+    <div class="row"><div><button class="btn" id="go">Insert blank pages</button></div></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result">
+      <div class="big" id="rBig"></div>
+      <div class="meta" id="rMeta"></div>
+      <button class="btn" id="dl">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<h2>When a blank page helps</h2>
+<p>Blank pages are mostly about printing. When a document is printed double-sided, each new chapter or section is expected to start on a right-hand page; a blank after a section with an odd number of pages puts the next one where it belongs. A blank after every page does the opposite job: it lets a duplex printer print single-sided material without putting anything on the backs.</p>
+<p>Duplicating is quicker than re-merging when you need the same page twice, such as a signature page that goes to two parties, or a cover sheet repeated in front of each part of a bundle.</p>
+
+<h2>Common questions</h2>
+${faqBlock(insertFaq)}
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="organise-pdf.html"><strong>Organise pages</strong><small>Move the new pages into a different order.</small></a>
+  <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Take pages out instead.</small></a>
+  <a href="add-header-footer-to-pdf.html"><strong>Add a header or footer</strong><small>A title or page count on every page.</small></a>
 </div>
 `
 });

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add a Header or Footer to a PDF — Free, No Upload | SizeMyPDF</title>
+<meta name="description" content="Add a header, a footer or both to the pages of a PDF, with page numbers if you want them. Runs in your browser, nothing is uploaded. Free, no signup.">
+<link rel="canonical" href="https://sizemypdf.com/add-header-footer-to-pdf.html">
+<meta property="og:title" content="Add a Header or Footer to a PDF — Free, No Upload | SizeMyPDF">
+<meta property="og:description" content="Add a header, a footer or both to the pages of a PDF, with page numbers if you want them. Runs in your browser, nothing is uploaded. Free, no signup.">
+<meta property="og:url" content="https://sizemypdf.com/add-header-footer-to-pdf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SizeMyPDF">
+<meta property="og:image" content="https://sizemypdf.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#2f6df6">
+<link rel="stylesheet" href="css/style.css?v=b8b3191f">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619759216593458" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I put the page number in the header or footer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type {page} where the number should go and {total} for the page count, for example \"Page {page} of {total}\". They are filled in separately for each page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it cover the text that is already on the page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can, if the page has content right at the edge. The line sits about 10 mm from the top or bottom edge, which is clear of the margins most documents use. Check the result, and use a smaller size if it touches anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages does it support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Latin script only: English and the European languages that use accents. The built-in PDF fonts do not include Devanagari, Arabic, Chinese and other scripts, so the tool tells you if your text has a character it cannot draw rather than producing a broken file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it change the existing pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The header and footer are drawn on top. Text in the document stays selectable and searchable, and nothing is re-compressed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The text is added in your browser and the file never leaves your device."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sizemypdf.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Add a header or footer to a PDF",
+      "item": "https://sizemypdf.com/add-header-footer-to-pdf.html"
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">Size<span>My</span>PDF</a>
+    <nav class="main">
+      <a href="tools.html">All&nbsp;tools</a>
+      <a href="merge-pdf.html">Merge</a>
+      <a href="split-pdf.html">Split</a>
+      <a href="batch-compress-pdf.html">Batch</a>
+      <a href="compress-image-to-size.html">Image</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+<noscript>
+  <p class="noscript"><strong>These tools need JavaScript turned on.</strong>
+  Not as a tracking tax: the point of this site is that your file is never
+  uploaded, which means the work has to happen in your browser, and that is what
+  JavaScript is here. There is no server to do it instead. Nothing is sent
+  anywhere either way.</p>
+</noscript>
+
+<h1>Add a header or footer to a PDF</h1>
+<p class="lede">Put a title, a reference number or a page count along the top or bottom of every page. Nothing is uploaded.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; the text is added in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <div class="row">
+      <div class="field">
+        <label for="htext">Header</label>
+        <input type="text" id="htext" maxlength="200" placeholder="e.g. Application ref. 2026/0412">
+      </div>
+      <div class="field">
+        <label for="ftext">Footer</label>
+        <input type="text" id="ftext" maxlength="200" placeholder="e.g. Page {page} of {total}">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="align">Alignment</label>
+        <select id="align">
+          <option value="left">Left</option>
+          <option value="centre" selected>Centre</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="size">Size</label>
+        <select id="size">
+          <option value="8">Small</option>
+          <option value="10" selected>Normal</option>
+          <option value="13">Large</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pages">Pages</label>
+        <input type="text" id="pages" placeholder="all, or 2-5">
+      </div>
+      <div><button class="btn" id="go">Add to pages</button></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin:-4px 0 14px">
+      <label style="display:inline;font-weight:400">
+        <input type="checkbox" id="skipfirst" style="width:auto;margin-right:6px">
+        Skip the first page (title page)
+      </label>
+    </p>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result">
+      <div class="big" id="rBig"></div>
+      <div class="meta" id="rMeta"></div>
+      <button class="btn" id="dl">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<h2>What people put there</h2>
+<p>A <strong>header</strong> usually carries what the document is: a title, a case or application number, a client name, or a marking such as &ldquo;Confidential&rdquo;. A <strong>footer</strong> usually carries where you are in it: &ldquo;Page {page} of {total}&rdquo;, a date, or a version. Both are optional; fill in one, the other or both.</p>
+<p>Type <strong>{page}</strong> and <strong>{total}</strong> anywhere in either line and they become the page number and the page count. They always count from the first page of the file, including any page you skip.</p>
+
+<div class="note"><strong>Check the edges.</strong> The line sits about 10 mm from the edge of each page. Most documents leave that space empty, but a scan or a full-bleed design may not, and the text is drawn on top of whatever is there.</div>
+
+<h2>Common questions</h2>
+<details><summary>Can I put the page number in the header or footer?</summary><p>Yes. Type {page} where the number should go and {total} for the page count, for example "Page {page} of {total}". They are filled in separately for each page.</p></details>
+<details><summary>Will it cover the text that is already on the page?</summary><p>It can, if the page has content right at the edge. The line sits about 10 mm from the top or bottom edge, which is clear of the margins most documents use. Check the result, and use a smaller size if it touches anything.</p></details>
+<details><summary>Which languages does it support?</summary><p>Latin script only: English and the European languages that use accents. The built-in PDF fonts do not include Devanagari, Arabic, Chinese and other scripts, so the tool tells you if your text has a character it cannot draw rather than producing a broken file.</p></details>
+<details><summary>Does it change the existing pages?</summary><p>No. The header and footer are drawn on top. Text in the document stays selectable and searchable, and nothing is re-compressed.</p></details>
+<details><summary>Is my document uploaded?</summary><p>No. The text is added in your browser and the file never leaves your device.</p></details>
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Numbers only, in a corner or centred.</small></a>
+  <a href="add-blank-pages-to-pdf.html"><strong>Add blank or duplicate pages</strong><small>Insert a blank page, or repeat a page in place.</small></a>
+  <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <div class="copy">&copy; <span id="yr">2026</span> SizeMyPDF &middot; Files are processed in your browser and never uploaded.</div>
+  </div>
+</footer>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="js/pageops.js?v=5ee436b9"></script>
+<script src="js/headerfooter.js?v=fc9c5c86"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</body>
+</html>

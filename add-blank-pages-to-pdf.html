@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Blank Pages or Duplicate Pages in a PDF — Free, No Upload | SizeMyPDF</title>
+<meta name="description" content="Insert blank pages anywhere in a PDF, or duplicate pages in place. Lossless and runs in your browser, nothing is uploaded. Free, no signup.">
+<link rel="canonical" href="https://sizemypdf.com/add-blank-pages-to-pdf.html">
+<meta property="og:title" content="Add Blank Pages or Duplicate Pages in a PDF — Free, No Upload | SizeMyPDF">
+<meta property="og:description" content="Insert blank pages anywhere in a PDF, or duplicate pages in place. Lossless and runs in your browser, nothing is uploaded. Free, no signup.">
+<meta property="og:url" content="https://sizemypdf.com/add-blank-pages-to-pdf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SizeMyPDF">
+<meta property="og:image" content="https://sizemypdf.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#2f6df6">
+<link rel="stylesheet" href="css/style.css?v=b8b3191f">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5619759216593458" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What size is the blank page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same size as the page it is placed next to, as it appears on screen. An A4 document gets A4 blanks, and a blank next to a landscape page is landscape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why would I add blank pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly for printing. Double-sided printing needs a blank after a one-page section so the next section starts on a right-hand page, and a blank after every page lets you print single-sided material on a duplex printer and leave the backs empty. Some forms also ask for a separator page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does duplicating a page make the file twice as big?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roughly by the size of that page, because the copy is a full copy. A text page adds a few kilobytes; a scanned page adds as much as the scan itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the existing pages changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pages are inserted around them; nothing is redrawn or re-compressed, and text stays selectable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The pages are added in your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sizemypdf.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Add blank or duplicate pages to a PDF",
+      "item": "https://sizemypdf.com/add-blank-pages-to-pdf.html"
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">Size<span>My</span>PDF</a>
+    <nav class="main">
+      <a href="tools.html">All&nbsp;tools</a>
+      <a href="merge-pdf.html">Merge</a>
+      <a href="split-pdf.html">Split</a>
+      <a href="batch-compress-pdf.html">Batch</a>
+      <a href="compress-image-to-size.html">Image</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+<noscript>
+  <p class="noscript"><strong>These tools need JavaScript turned on.</strong>
+  Not as a tracking tax: the point of this site is that your file is never
+  uploaded, which means the work has to happen in your browser, and that is what
+  JavaScript is here. There is no server to do it instead. Nothing is sent
+  anywhere either way.</p>
+</noscript>
+
+<h1>Add blank or duplicate pages to a PDF</h1>
+<p class="lede">Insert a blank page where you need one, or repeat a page straight after itself. Nothing is uploaded, and the existing pages are left exactly as they are.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; pages are added in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <div class="row">
+      <div class="field">
+        <label for="action">What to add</label>
+        <select id="action">
+          <option value="blank">Blank pages</option>
+          <option value="duplicate">Copies of pages</option>
+        </select>
+      </div>
+    </div>
+    <div id="blankOpts">
+      <div class="row">
+        <div class="field">
+          <label for="where">Where</label>
+          <select id="where">
+            <option value="list">Next to the pages I name</option>
+            <option value="every">Next to every page</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="side">Before or after</label>
+          <select id="side">
+            <option value="after">After</option>
+            <option value="before">Before</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="blankAt">Pages</label>
+          <input type="text" id="blankAt" placeholder="e.g. 1, 4">
+        </div>
+      </div>
+    </div>
+    <div id="dupOpts" hidden>
+      <div class="row">
+        <div class="field">
+          <label for="dupAt">Pages to copy</label>
+          <input type="text" id="dupAt" placeholder="e.g. 3 or 1-2">
+        </div>
+        <div class="field">
+          <label for="copies">Copies of each</label>
+          <input type="number" id="copies" value="1" min="1" max="20">
+        </div>
+      </div>
+    </div>
+    <div class="row"><div><button class="btn" id="go">Insert blank pages</button></div></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result">
+      <div class="big" id="rBig"></div>
+      <div class="meta" id="rMeta"></div>
+      <button class="btn" id="dl">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<h2>When a blank page helps</h2>
+<p>Blank pages are mostly about printing. When a document is printed double-sided, each new chapter or section is expected to start on a right-hand page; a blank after a section with an odd number of pages puts the next one where it belongs. A blank after every page does the opposite job: it lets a duplex printer print single-sided material without putting anything on the backs.</p>
+<p>Duplicating is quicker than re-merging when you need the same page twice, such as a signature page that goes to two parties, or a cover sheet repeated in front of each part of a bundle.</p>
+
+<h2>Common questions</h2>
+<details><summary>What size is the blank page?</summary><p>The same size as the page it is placed next to, as it appears on screen. An A4 document gets A4 blanks, and a blank next to a landscape page is landscape.</p></details>
+<details><summary>Why would I add blank pages?</summary><p>Mostly for printing. Double-sided printing needs a blank after a one-page section so the next section starts on a right-hand page, and a blank after every page lets you print single-sided material on a duplex printer and leave the backs empty. Some forms also ask for a separator page.</p></details>
+<details><summary>Does duplicating a page make the file twice as big?</summary><p>Roughly by the size of that page, because the copy is a full copy. A text page adds a few kilobytes; a scanned page adds as much as the scan itself.</p></details>
+<details><summary>Are the existing pages changed?</summary><p>No. Pages are inserted around them; nothing is redrawn or re-compressed, and text stays selectable.</p></details>
+<details><summary>Is my document uploaded?</summary><p>No. The pages are added in your browser.</p></details>
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="organise-pdf.html"><strong>Organise pages</strong><small>Move the new pages into a different order.</small></a>
+  <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Take pages out instead.</small></a>
+  <a href="add-header-footer-to-pdf.html"><strong>Add a header or footer</strong><small>A title or page count on every page.</small></a>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <div class="copy">&copy; <span id="yr">2026</span> SizeMyPDF &middot; Files are processed in your browser and never uploaded.</div>
+  </div>
+</footer>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="js/pageops.js?v=5ee436b9"></script>
+<script src="js/insertpages.js?v=192b8aa4"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</body>
+</html>

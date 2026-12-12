@@ -4,8 +4,8 @@
   "description": "Compress, merge and split PDFs entirely in your browser. Nothing is uploaded.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f8fa",
-  "theme_color": "#2f6df6",
+  "background_color": "#fdf3dc",
+  "theme_color": "#fdf3dc",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/icon-48.png", "sizes": "48x48", "type": "image/png" },

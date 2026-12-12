@@ -1910,7 +1910,7 @@ pages.push({
   h1: 'All tools',
   body: `
 <h1>All tools</h1>
-<p class="lede">Nineteen tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
+<p class="lede">Twenty tools, all free, all running entirely in your browser. No account, no upload, no watermark, no file size limit imposed by us.</p>
 
 <div class="privacy-badge">&#128274; Every tool here runs on your device</div>
 
@@ -1920,6 +1920,7 @@ pages.push({
   <a href="merge-pdf.html"><strong>Merge PDFs</strong><small>Combine any number of files into one, in the order you choose.</small></a>
   <a href="extract-images-from-pdf.html"><strong>Extract images</strong><small>Pull out the embedded pictures at the resolution they are stored.</small></a>
   <a href="compare-pdf.html"><strong>Compare two PDFs</strong><small>See which words changed between two versions, page by page.</small></a>
+  <a href="find-dates-amounts-in-pdf.html"><strong>Find dates and amounts</strong><small>List every date, amount, email and invoice number, with a CSV download.</small></a>
   <a href="scan-to-pdf.html"><strong>Scan to PDF</strong><small>Photograph pages with your phone camera, no app and no pairing.</small></a>
   <a href="fill-pdf-form.html"><strong>Fill a PDF form</strong><small>Type into a fillable form and save the answers into the file.</small></a>
   <a href="ocr-pdf.html"><strong>OCR a scan</strong><small>Make a scanned PDF searchable, with the engine running on your device.</small></a>
@@ -1953,6 +1954,7 @@ pages.push({
     <tr><td>Fill a form</td><td>Yes</td><td>Field values are written in; flattening is optional and permanent</td></tr>
     <tr><td>Add page numbers</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
     <tr><td>Add watermark</td><td>Mostly</td><td>Text is drawn on; the page beneath is untouched</td></tr>
+    <tr><td>Find dates and amounts</td><td>Yes</td><td>The file is only read; nothing is written to it</td></tr>
     <tr><td>Compress &mdash; Target size</td><td><strong>No</strong></td><td>Pages become images; the text layer is lost</td></tr>
     <tr><td>PDF to images</td><td><strong>No</strong></td><td>Pages become pixels; not reversible</td></tr>
     <tr><td>Images to PDF</td><td><strong>No</strong></td><td>Images are re-encoded as JPEG</td></tr>
@@ -2530,6 +2532,105 @@ ${faqBlock(markFaq)}
 <div class="grid">
   <a href="add-page-numbers-to-pdf.html"><strong>Add page numbers</strong><small>Number a bundle after watermarking it.</small></a>
   <a href="delete-pages-from-pdf.html"><strong>Delete pages</strong><small>Remove what the recipient should not see.</small></a>
+  <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
+</div>
+`
+});
+
+/* ---- find dates, amounts, emails and invoice numbers ---- */
+
+const findFaq = [
+  ['Is this AI?',
+   'No. It looks for patterns: a figure next to a currency sign or a word like Total, the usual shapes of a date, anything with an @ and a domain, and whatever follows a label such as Invoice No or Order ID. That makes it fast and predictable, and it means it will miss things that are written in an unusual way. Check the list before you rely on it.'],
+  ['Why does it ask which way round dates are written?',
+   'Because 03/04/2026 is the 3rd of April in most of the world and March 4th in the United States, and the file does not say which. Pick the order your documents use. A date that can only be read one way, such as 31/12/2026, is read that way whatever you pick, and the standard form (2026-12-31) is shown next to each date so you can check.'],
+  ['Which currencies does it recognise?',
+   'Rupees (₹, Rs, INR), dollars ($, US$, USD), euros (€, EUR) and pounds (£, GBP), written before or after the figure, with commas in either the Indian (1,18,000) or the international (118,000) style. A figure with no currency is picked up only when a word like Total, Amount due, GST or Tax comes just before it on the same line.'],
+  ['It found nothing in my file.',
+   'Then the file probably has no text layer: a scan or a photograph is only a picture of the words. Run it through OCR first and search the result. If the file does have selectable text and still nothing turns up, the values may be written in a style the patterns do not cover.'],
+  ['What is in the CSV?',
+   'One row for each different value: its kind, the text as written, a standard form (dates as year-month-day, amounts without commas), the currency, the label it followed, the pages it appears on, how many times, and a few words around it. It opens in Excel, Google Sheets or Numbers. Cells that start with = or + are prefixed with an apostrophe so a spreadsheet shows them as text instead of running them.'],
+  ['Is the file uploaded?',
+   'No. The text is read in your browser and the CSV is built there. Invoices and statements are exactly the kind of document that should not need to go to a server just to copy a few numbers out of them.']
+];
+
+pages.push({
+  slug: 'find-dates-amounts-in-pdf.html',
+  title: `Find Dates, Amounts, Emails and Invoice Numbers in a PDF — CSV, No Upload | ${NAME}`,
+  desc: 'List every date, amount, email address and invoice or reference number in a PDF, with the page each is on, and download them as a CSV. Runs in your browser, nothing uploaded.',
+  h1: 'Find dates, amounts, emails and invoice numbers in a PDF',
+  faq: findFaq,
+  scripts: ['js/thumbs.js', 'js/finddata.js'],
+  body: `
+<h1>Find dates, amounts, emails and invoice numbers in a PDF</h1>
+<p class="lede">Get a list of every date, amount, email address and invoice or order number in a document, with the page each one is on, and download it as a spreadsheet. Nothing is uploaded.</p>
+
+<div class="privacy-badge">&#128274; Your file never leaves this device</div>
+
+<div class="tool">
+  <label class="drop" id="drop" for="file">
+    <strong>Choose a PDF or drop it here</strong>
+    <small>Nothing is uploaded &mdash; the text is read in your browser</small>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="vh">
+  </label>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <div class="controls" id="controls">
+    <p class="note" id="info" style="margin-top:0"></p>
+    <fieldset class="findtypes">
+      <legend>Find</legend>
+      <label><input type="checkbox" id="t-date" checked> Dates</label>
+      <label><input type="checkbox" id="t-amount" checked> Amounts</label>
+      <label><input type="checkbox" id="t-ref" checked> Invoice and reference numbers</label>
+      <label><input type="checkbox" id="t-email" checked> Email addresses</label>
+    </fieldset>
+    <div class="row">
+      <div class="field" style="max-width:360px">
+        <label for="order">Dates like 03/04/2026 mean</label>
+        <select id="order">
+          <option value="dmy">3 April (day first)</option>
+          <option value="mdy">March 4 (month first, US)</option>
+        </select>
+      </div>
+      <div><button class="btn" id="csv" disabled>Download CSV</button></div>
+    </div>
+    <p class="findsum" id="summary"></p>
+    <div class="tablewrap findout" id="out"></div>
+  </div>
+</div>
+
+${AD}
+
+<h2>What it looks for</h2>
+<table>
+  <thead><tr><th>Kind</th><th>Examples it finds</th></tr></thead>
+  <tbody>
+    <tr><td>Dates</td><td>14/03/2026, 14-03-26, 2026-03-14, 14 March 2026, 14-Mar-2026, March 14, 2026</td></tr>
+    <tr><td>Amounts</td><td>&#8377;1,180.00, Rs. 1,18,000, $45, 2,500 INR, &ldquo;Total: 45.10&rdquo;, &ldquo;GST 180.00&rdquo;</td></tr>
+    <tr><td>Invoice and reference numbers</td><td>Invoice No: INV-2026-0042, Order ID 778812, PO # 4500012345, Ref: ABC/22-23/117</td></tr>
+    <tr><td>Email addresses</td><td>billing@example.com</td></tr>
+  </tbody>
+</table>
+<p>The same value found several times appears once, with every page it is on. Dates that mean the same day are grouped even when they are written differently, so 14/03/2026 and 14 March 2026 count as one.</p>
+
+<div class="note"><strong>It reads text, not pictures.</strong> A scanned page is a photograph of words, so there is nothing to search until it has a text layer. Run scans through <a href="ocr-pdf.html">OCR</a> first.</div>
+
+<h2>Where it helps</h2>
+<ul>
+  <li><strong>A pile of invoices:</strong> copy the invoice number, date and total into your accounts without retyping them.</li>
+  <li><strong>A long contract:</strong> list every date in it to check the deadlines and notice periods.</li>
+  <li><strong>A statement or report:</strong> pull out the amounts to check them against your own records.</li>
+  <li><strong>A document you are about to send:</strong> see which email addresses are in it.</li>
+</ul>
+
+<h2>Common questions</h2>
+${faqBlock(findFaq)}
+
+<h2>Other tools</h2>
+<div class="grid">
+  <a href="ocr-pdf.html"><strong>OCR a scan</strong><small>Give a scanned invoice a text layer so it can be searched.</small></a>
+  <a href="compare-pdf.html"><strong>Compare two PDFs</strong><small>See which words and figures changed between two versions.</small></a>
   <a href="tools.html"><strong>All tools</strong><small>Everything on this site.</small></a>
 </div>
 `

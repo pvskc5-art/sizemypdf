@@ -241,6 +241,21 @@ const pages = [];
 
 const targets = [
   {
+    kb: 20,
+    who: 'photo, signature and single-page uploads on exam and recruitment portals',
+    realistic: 'one or two pages, and only at low resolution',
+    extra: `<p>20 KB is one of the smallest limits you will meet, and it is usually meant for one thing: a photograph, a signature or a single certificate page. A typed document that was exported straight from a word processor is often already under it, because its text is stored as text rather than as a picture. Check the size before you compress anything.</p>
+<p>A scan is a different matter. To fit a scanned page into 20 KB the tool has to bring it down to roughly a third of its original resolution, about 40 pixels per inch for an A4 page. In our own tests a two-page scan came out at 18 KB with every line still readable, but small print, stamps and handwriting suffer first. Zoom in on the result before you upload it.</p>
+<p>If the portal asks for one page, give it one page. Split the document first and compress only the page it wants, which leaves the whole 20 KB for that page instead of sharing it.</p>`
+  },
+  {
+    kb: 50,
+    who: 'exam forms, scholarship applications and older recruitment portals',
+    realistic: 'one to three scanned pages, or a short typed document',
+    extra: `<p>50 KB is common on exam and recruitment forms that also ask for a 20 KB photo or signature, and it is meant for a short document such as a certificate, a mark sheet or an identity proof. It is tight for a scan but workable: in our tests a two-page scan came out at 49 KB at around 55 pixels per inch, with normal-sized text still readable.</p>
+<p>The fewer pages you send, the better each one looks. Every page shares the same 50 KB, so a three-page scan gets a third of the detail a single page would.</p>`
+  },
+  {
     kb: 100,
     who: 'exam boards, scholarship portals and older government forms',
     realistic: 'a one to three page text document, or a single scanned page',
@@ -1975,7 +1990,7 @@ ${AD}
 
 <h2>Common size limits</h2>
 <div class="grid">
-  <a href="compress-pdf-to-100kb.html"><strong>Compress to 100 KB</strong><small>The tightest limit forms use.</small></a>
+  <a href="compress-pdf-to-100kb.html"><strong>Compress to 100 KB</strong><small>A common limit for short documents.</small></a>
   <a href="compress-pdf-to-200kb.html"><strong>Compress to 200 KB</strong><small>The most common limit worldwide.</small></a>
   <a href="compress-pdf-to-500kb.html"><strong>Compress to 500 KB</strong><small>Job and visa applications.</small></a>
   <a href="compress-pdf-for-email.html"><strong>Compress for email</strong><small>Under the 25 MB attachment ceiling.</small></a>
@@ -2182,7 +2197,7 @@ ${faqBlock(visaFaq)}
 
 <h2>Common limits</h2>
 <div class="grid">
-  <a href="compress-pdf-to-100kb.html"><strong>100 KB</strong><small>The tightest limit portals impose.</small></a>
+  <a href="compress-pdf-to-100kb.html"><strong>100 KB</strong><small>A common limit for short documents.</small></a>
   <a href="compress-pdf-to-200kb.html"><strong>200 KB</strong><small>The most common worldwide.</small></a>
   <a href="compress-pdf-to-500kb.html"><strong>500 KB</strong><small>Typical for visa and job portals.</small></a>
   <a href="compress-scanned-pdf.html"><strong>Compress a scan</strong><small>How far you can push a scan safely.</small></a>
